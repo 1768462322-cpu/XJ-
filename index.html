@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="小白工作台">
+<meta name="theme-color" content="#FE2C55">
+<title>小白工作台</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --primary:#FE2C55;
+  --primary-dark:#E6003C;
+  --primary-light:#FFE8EE;
+  --secondary:#25F4EE;
+  --bg:#F5F6F8;
+  --card:#FFFFFF;
+  --text:#1A1A2E;
+  --text-light:#666;
+  --border:#EBEDF0;
+  --success:#07C160;
+  --warning:#FF9500;
+  --shadow:0 2px 12px rgba(0,0,0,0.06);
+  --shadow-hover:0 4px 20px rgba(254,44,85,0.15);
+}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased}
+
+/* ===== 布局 ===== */
+.app{display:flex;height:100vh;height:100dvh}
+
+/* 侧边栏 */
+.sidebar{
+  width:240px;background:linear-gradient(180deg,#1A1A2E 0%,#16213E 100%);
+  color:#fff;display:flex;flex-direction:column;flex-shrink:0;
+  transition:transform .3s ease;z-index:100
+}
+.sidebar-header{padding:24px 20px 20px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.08)}
+.sidebar-header .logo{font-size:0;margin-bottom:10px}
+.sidebar-header .logo svg{width:64px;height:64px;display:block;margin:0 auto}
+.sidebar-header h1{font-size:18px;font-weight:700;letter-spacing:1px}
+.sidebar-header p{font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px}
+.nav{flex:1;overflow-y:auto;padding:12px 0}
+.nav-item{
+  display:flex;align-items:center;gap:12px;padding:13px 20px;
+  color:rgba(255,255,255,0.7);cursor:pointer;font-size:14px;
+  transition:all .2s;border-left:3px solid transparent;white-space:nowrap
+}
+.nav-item:hover{background:rgba(255,255,255,0.05);color:#fff}
+.nav-item.active{background:rgba(254,44,85,0.15);color:#fff;border-left-color:var(--primary)}
+.nav-item .icon{font-size:18px;width:24px;text-align:center;flex-shrink:0}
+.nav-item .badge{
+  margin-left:auto;background:var(--primary);color:#fff;font-size:10px;
+  padding:2px 7px;border-radius:10px;min-width:20px;text-align:center
+}
+.sidebar-footer{padding:12px 20px;font-size:11px;color:rgba(255,255,255,0.3);text-align:center;border-top:1px solid rgba(255,255,255,0.08)}
+
+/* 主内容区 */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{
+  height:56px;background:var(--card);display:flex;align-items:center;
+  padding:0 16px;box-shadow:var(--shadow);gap:12px;flex-shrink:0;z-index:10
+}
+.topbar .menu-btn{display:none;font-size:22px;cursor:pointer;background:none;border:none;color:var(--text)}
+.topbar h2{font-size:17px;font-weight:600;flex:1}
+.topbar .date{font-size:12px;color:var(--text-light)}
+.content{flex:1;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+
+/* 遮罩 */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:99}
+.overlay.show{display:block}
+
+/* ===== 通用组件 ===== */
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card-title{font-size:15px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.icon svg{width:20px;height:20px;display:block;fill:currentColor}
+.card-title .icon svg{width:18px;height:18px}
+.empty .icon svg{width:56px;height:56px;fill:var(--border);display:block;margin:0 auto}
+
+/* 输入区 */
+.input-row{display:flex;gap:8px;margin-bottom:14px}
+.input-row input,.input-row textarea,.input-row select{
+  flex:1;padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;
+  font-size:14px;font-family:inherit;background:var(--bg);color:var(--text);transition:border-color .2s
+}
+.input-row select{flex:0 0 auto;min-width:70px;width:auto;padding:11px 8px;padding-right:22px}
+.input-row input:focus,.input-row textarea:focus,.input-row select:focus{outline:none;border-color:var(--primary)}
+.input-row textarea{resize:vertical;min-height:60px}
+.btn{
+  padding:11px 18px;border:none;border-radius:10px;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap
+}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:active{background:var(--primary-dark)}
+.btn-ghost{background:var(--bg);color:var(--text-light)}
+.btn-ghost:active{background:var(--border)}
+
+/* 任务项 */
+.task-item{
+  display:flex;align-items:flex-start;gap:12px;padding:14px;
+  background:var(--card);border-radius:12px;margin-bottom:10px;
+  box-shadow:var(--shadow);transition:all .2s;border:1.5px solid transparent
+}
+.task-item.done{opacity:.55}
+.task-item.done .task-text{text-decoration:line-through;color:var(--text-light)}
+.checkbox{
+  width:22px;height:22px;border:2px solid var(--border);border-radius:50%;
+  flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;margin-top:1px
+}
+.checkbox.checked{background:var(--success);border-color:var(--success)}
+.checkbox.checked::after{content:"✓";color:#fff;font-size:13px;font-weight:bold}
+.task-content{flex:1;min-width:0}
+.task-text{font-size:14px;line-height:1.5;word-break:break-word}
+.task-meta{font-size:11px;color:var(--text-light);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap}
+.task-meta .tag{padding:1px 7px;border-radius:8px;background:var(--primary-light);color:var(--primary);font-weight:500}
+.task-actions{display:flex;gap:6px;flex-shrink:0}
+.task-actions button{
+  background:none;border:none;font-size:13px;cursor:pointer;padding:6px;
+  color:var(--text-light);opacity:.55;transition:opacity .2s
+}
+.task-actions button:hover{opacity:1;color:var(--primary)}
+
+/* 空状态 */
+.empty{text-align:center;padding:40px 20px;color:var(--text-light)}
+.empty .icon svg{width:56px;height:56px;fill:var(--border);display:block;margin:0 auto}
+.empty .icon{font-size:0}
+.empty p{font-size:14px}
+
+/* 标签页 */
+.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.tab{
+  padding:8px 16px;background:var(--card);border-radius:20px;font-size:13px;
+  color:var(--text-light);cursor:pointer;white-space:nowrap;transition:all .2s;
+  border:1.5px solid var(--border);flex-shrink:0
+}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* 热点卡片 */
+.hot-card{
+  background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px;
+  box-shadow:var(--shadow);border-left:4px solid var(--primary)
+}
+.hot-card.doctor{border-left-color:var(--success)}
+.hot-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.hot-card-title{font-size:14px;font-weight:600;line-height:1.4;flex:1}
+.hot-card-rank{font-size:12px;color:var(--primary);font-weight:700;flex-shrink:0}
+.hot-card-meta{font-size:11px;color:var(--text-light);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hot-card-meta .platform{padding:2px 8px;border-radius:6px;color:#fff;font-weight:500}
+.hot-card-meta .platform.dy{background:#000}
+.hot-card-meta .platform.xhs{background:#FF2442}
+.hot-card-meta .recreate{background:var(--success);color:#fff;padding:2px 8px;border-radius:6px;font-weight:500}
+.hot-card-desc{font-size:12px;color:var(--text-light);margin-top:8px;line-height:1.5;background:var(--bg);padding:8px 10px;border-radius:8px}
+
+/* 学习项 */
+.learn-section{margin-bottom:18px}
+.learn-section h3{font-size:14px;font-weight:600;margin-bottom:10px;color:var(--primary);display:flex;align-items:center;gap:6px}
+.learn-item{
+  display:flex;align-items:flex-start;gap:10px;padding:11px 12px;background:var(--bg);
+  border-radius:10px;margin-bottom:8px
+}
+
+/* 听书 */
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.book-card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s}
+.book-card:active{transform:scale(.97)}
+.book-cover{height:120px;display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff}
+.book-info{padding:10px 12px}
+.book-title{font-size:13px;font-weight:600;line-height:1.3;margin-bottom:4px}
+.book-author{font-size:11px;color:var(--text-light)}
+
+/* 新闻 */
+.news-item{padding:14px;background:var(--card);border-radius:12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.news-item h4{font-size:14px;font-weight:600;line-height:1.4;margin-bottom:6px}
+.news-item p{font-size:12px;color:var(--text-light);line-height:1.5}
+.news-source{font-size:11px;color:var(--text-light);margin-top:8px}
+
+/* 备忘录 */
+.memo-item{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow);border-left:4px solid var(--secondary)}
+.memo-item .text{font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.memo-item .time{font-size:11px;color:var(--text-light);margin-top:8px}
+
+/* 统计条 */
+.stats-bar{display:flex;gap:10px;margin-bottom:14px}
+.stat-box{flex:1;background:var(--card);border-radius:12px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.stat-box .num{font-size:22px;font-weight:700;color:var(--primary)}
+.stat-box .label{font-size:11px;color:var(--text-light);margin-top:2px}
+.stat-box.success .num{color:var(--success)}
+
+/* 进度条 */
+.progress-wrap{background:var(--border);border-radius:10px;height:8px;overflow:hidden;margin:6px 0 14px}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--primary),#FF6B81);border-radius:10px;transition:width .3s}
+
+/* 播放器 */
+.audio-player{position:fixed;bottom:0;left:0;right:0;background:var(--card);box-shadow:0 -2px 12px rgba(0,0,0,0.1);padding:12px 16px;display:none;z-index:50;align-items:center;gap:12px}
+.audio-player.show{display:flex}
+.audio-player .play-btn{width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;border:none;font-size:18px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.audio-player .info{flex:1;min-width:0}
+.audio-player .title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-player .author{font-size:11px;color:var(--text-light)}
+.audio-player .close{background:none;border:none;font-size:20px;color:var(--text-light);cursor:pointer}
+
+/* Toast */
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:rgba(0,0,0,0.85);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;z-index:1000;transition:transform .3s;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* 分类选择 */
+.cat-select{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.cat-chip{padding:6px 12px;background:var(--card);border:1.5px solid var(--border);border-radius:16px;font-size:12px;color:var(--text-light);cursor:pointer}
+.cat-chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* 响应式 */
+@media(max-width:768px){
+  .sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .topbar .menu-btn{display:block}
+  .content{padding:12px}
+  .book-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+}
+
+/* 滚动条 */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.15);border-radius:5px}
+.nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15)}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 侧边栏 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 10l5 3-5 3V10z"/><path d="M7 5V3M17 5V3M7 21v-2M17 21v-2"/></svg></div>
+      <h1>小白工作台</h1>
+      <p>抖音剪辑师的效率神器</p>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-item active" data-page="plan"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>每日计划<span class="badge" id="badge-plan"></span></div>
+      <div class="nav-item" data-page="inspire"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 3.5 2.5 6.5 6 7v3h2v-3c3.5-.5 6-3.5 6-7a7 7 0 00-7-7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 22h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>选题灵感<span class="badge" id="badge-inspire"></span></div>
+      <div class="nav-item" data-page="hot"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2c0 4-3 6-3 10 0 3 1.5 5 3 7 1.5-2 3-4 3-7 0-4-3-6-3-10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 14c0 2.5 1.5 4.5 4 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>爆款热点</div>
+      <div class="nav-item" data-page="review"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="5" height="9" rx="1" fill="currentColor"/><rect x="10" y="7" width="5" height="14" rx="1" fill="currentColor"/><rect x="17" y="3" width="5" height="18" rx="1" fill="currentColor"/></svg></span>内容复盘</div>
+      <div class="nav-item" data-page="learn"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 6h6M3 6h3M15 18h3M6 9l12 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>视频剪辑学习</div>
+      <div class="nav-item" data-page="news"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 8h2v2H7zm0 4h2v2H7zm4-4h6v2h-6zm0 4h6v2h-6z" fill="currentColor"/></svg></span>每日新闻</div>
+      <div class="nav-item" data-page="audio"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 18v-6a3 3 0 013-3h0a3 3 0 013 3v6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12a3 3 0 013-3h0a3 3 0 013 3v6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 9a3 3 0 013-3h0a3 3 0 013 3v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>每日听书</div>
+      <div class="nav-item" data-page="memo"><span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>备忘录<span class="badge" id="badge-memo"></span></div>
+    </nav>
+    <div class="sidebar-footer">小白工作台 v1.0<br>数据本地保存</div>
+  </aside>
+
+  <!-- 主区域 -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" style="width:24px;height:24px;display:block"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg></button>
+      <h2 id="pageTitle">每日计划</h2>
+      <span class="date" id="todayDate"></span>
+    </header>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- 播放器 -->
+<div class="audio-player" id="audioPlayer">
+  <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+  <div class="info">
+    <div class="title" id="playerTitle">未播放</div>
+    <div class="author" id="playerAuthor"></div>
+  </div>
+  <button class="close" onclick="closePlayer()">✕</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
