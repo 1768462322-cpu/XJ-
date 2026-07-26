@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小白工作台 · 常见问题排查</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC",sans-serif;background:#f5f6f8;color:#1a1a2e;line-height:1.7;padding:20px;max-width:680px;margin:0 auto}
+h1{font-size:22px;color:#FE2C55;text-align:center;margin-bottom:6px}
+.sub{text-align:center;color:#666;font-size:14px;margin-bottom:30px}
+h2{font-size:18px;margin:30px 0 14px;color:#1a1a2e;border-left:4px solid #FE2C55;padding-left:10px}
+h3{font-size:16px;margin:22px 0 10px;color:#FE2C55}
+.card{background:#fff;border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.ok{background:#E8F8EE;border-left:4px solid #07C160;padding:14px;border-radius:8px;margin:14px 0;font-size:14px}
+.bad{background:#FFE8EE;border-left:4px solid #FE2C55;padding:14px;border-radius:8px;margin:14px 0;font-size:14px}
+.tip{background:#FFF4E5;border-left:4px solid #FF9500;padding:14px;border-radius:8px;margin:14px 0;font-size:14px}
+.folder{font-family:monospace;background:#f5f6f8;padding:12px;border-radius:8px;font-size:13px;line-height:1.8;white-space:pre-wrap;word-break:break-all}
+.folder .r{color:#07C160;font-weight:bold}
+.folder .w{color:#FE2C55}
+.folder .f{color:#333}
+ol{padding-left:24px}
+li{margin-bottom:10px;font-size:15px}
+.foot{text-align:center;color:#999;font-size:12px;margin-top:40px;padding:20px}
+</style>
+</head>
+<body>
+
+<h1>小白工作台</h1>
+<p class="sub">常见问题排查 · 为什么页面只有标题</p>
+
+<div class="bad">
+<b>你遇到的情况：</b>手机打开后只有顶部「☰ 每日计划」一行，下面全是空白。这说明页面 HTML 加载了，但 <code>app.js</code> 没有正常加载或执行。
+</div>
+
+<h2>最可能的原因：文件没传对位置</h2>
+
+<div class="tip">
+<b>核心原则：</b>你 GitHub 仓库里必须是下面这种结构，<code>index.html</code> 和 <code>app.js</code> 必须在<b>同一层</b>。
+</div>
+
+<h3>✅ 正确结构</h3>
+<div class="folder"><span class="f">xiaobai/ (仓库名)</span>
+  <span class="r">├─ index.html</span>
+  <span class="r">├─ app.js</span>
+  <span class="r">├─ manifest.json</span>
+  <span class="r">├─ sw.js</span>
+  <span class="r">├─ icon.png</span>
+  <span class="r">└─ icon-192.png</span></div>
+
+<h3>❌ 错误结构（常见问题）</h3>
+<div class="folder"><span class="f">xiaobai/ (仓库名)</span>
+  <span class="w">└─ xiaobai-workbench/</span>  ← 多套了一层文件夹
+  <span class="w">   ├─ index.html</span>
+  <span class="w">   ├─ app.js</span>
+  <span class="w">   └─ ...</span></div>
+
+<div class="bad">
+<b>错误结果：</b>如果你打开的是 <code>https://xxx.github.io/xiaobai/</code>，仓库根目录下只有一个 <code>xiaobai-workbench</code> 文件夹，GitHub Pages 会找不到 <code>app.js</code>，所以页面只剩标题。
+</div>
+
+<h2>两步修复</h2>
+
+<div class="card">
+<h3>第一步：检查仓库里是不是多套了文件夹</h3>
+<ol>
+<li>打开你的 GitHub 仓库</li>
+<li>看文件列表，如果最外层有一个 <code>xiaobai-workbench</code> 文件夹，而 <code>index.html</code> 在文件夹里面，就是错了</li>
+</ol>
+</div>
+
+<div class="card">
+<h3>第二步：改成正确结构</h3>
+<p style="font-size:15px;margin-bottom:10px">有两种方法，任选一种：</p>
+
+<p style="font-weight:600;margin:14px 0 8px">方法 A：重新上传（推荐）</p>
+<ol>
+<li>把仓库里现有的 <code>xiaobai-workbench</code> 文件夹整个<b>删除</b></li>
+<li>重新上传 zip 解压后的 6 个文件到仓库<b>根目录</b>（不要套文件夹）</li>
+<li>等待 1 分钟，再刷新手机页面</li>
+</ol>
+
+<p style="font-weight:600;margin:14px 0 8px">方法 B：改 Pages 设置</p>
+<ol>
+<li>打开仓库 → Settings → Pages</li>
+<li>Branch 选 <code>main</code>，但后面路径从 <code>/ (root)</code> 改成 <code>/ xiaobai-workbench</code></li>
+<li>这样你的网址会变成 <code>https://xxx.github.io/xiaobai/xiaobai-workbench/</code></li>
+<li>手机用这个新网址打开</li>
+</ol>
+</div>
+
+<h2>怎么确认修复成功</h2>
+
+<div class="card">
+<p style="font-size:15px">在手机上打开你的网址后，在地址栏后面加上 <code>app.js</code> 访问：</p>
+<p style="font-family:monospace;background:#f5f6f8;padding:10px;border-radius:6px;margin:10px 0;font-size:13px;word-break:break-all">
+https://你的用户名.github.io/xiaobai/app.js
+</p>
+<div class="ok">
+如果能看到密密麻麻的 JavaScript 代码，说明文件路径对了。<br>
+如果显示 404 或空白，说明文件还在错的位置。
+</div>
+</div>
+
+<h2>其他可能原因</h2>
+
+<div class="card">
+<h3>1. 浏览器缓存问题</h3>
+<p style="font-size:15px">如果之前打开过错误的页面，浏览器可能缓存了旧版。解决：Safari 按地址栏刷新按钮，或杀掉浏览器后台重新打开。</p>
+</div>
+
+<div class="card">
+<h3>2. 用微信/QQ 直接打开</h3>
+<p style="font-size:15px">微信内置浏览器可能会拦截某些文件。解决：点击右上角「在 Safari/浏览器中打开」。</p>
+</div>
+
+<div class="card">
+<h3>3. 文件名大小写不对</h3>
+<p style="font-size:15px">GitHub Pages 严格区分大小写。确保文件是 <code>app.js</code> 小写，不是 <code>App.js</code> 或 <code>APP.JS</code>。</p>
+</div>
+
+<div class="tip">
+<b>传完后：</b>回到仓库首页，确认根目录下有 <code>index.html</code> 和 <code>app.js</code> 两个文件并列，然后再刷新手机页面。
+</div>
+
+<div class="foot">
+如果还是不行，请把 GitHub 仓库地址发给我，我帮你检查。
+</div>
+
+</body>
+</html>

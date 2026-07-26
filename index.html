@@ -222,7 +222,11 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC"
   .book-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
 }
 
-/* 滚动条 */
+/* 错误提示 */
+.error-tip{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:40px;text-align:center;background:#fff;z-index:10000}
+.error-tip h3{font-size:18px;color:#FE2C55;margin-bottom:10px}
+.error-tip p{font-size:14px;color:#666;line-height:1.6;max-width:400px}
+.error-tip code{background:#f5f6f8;padding:2px 6px;border-radius:4px;color:#333;font-size:12px}
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.15);border-radius:5px}
 .nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15)}
@@ -274,7 +278,21 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC"
 </div>
 
 <div class="toast" id="toast"></div>
+<div class="error-tip" id="errorTip" style="display:none">
+  <h3>页面加载失败</h3>
+  <p id="errorMsg">请检查网络连接，或用 Safari/Chrome 打开。</p>
+</div>
 
-<script src="app.js"></script>
+<script src="app.js" defer onerror="showLoadError('app.js 加载失败，请检查文件是否上传完整。')"></script>
+<script>
+function showLoadError(msg){
+  document.getElementById('errorMsg').textContent = msg;
+  document.getElementById('errorTip').style.display = 'flex';
+}
+window.onerror = function(msg, url, line){
+  showLoadError('脚本错误：' + msg + (line ? ' (行' + line + ')' : ''));
+  return true;
+};
+</script>
 </body>
 </html>

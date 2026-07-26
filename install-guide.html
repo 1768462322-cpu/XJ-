@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小白工作台 · 安装教程</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC",sans-serif;background:#f5f6f8;color:#1a1a2e;line-height:1.7;padding:20px;max-width:680px;margin:0 auto}
+h1{font-size:24px;color:#FE2C55;text-align:center;margin-bottom:6px}
+.sub{text-align:center;color:#666;font-size:14px;margin-bottom:30px}
+h2{font-size:19px;margin:30px 0 14px;color:#1a1a2e;border-left:4px solid #FE2C55;padding-left:10px}
+h3{font-size:16px;margin:22px 0 10px;color:#FE2C55}
+.step{background:#fff;border-radius:12px;padding:18px 18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.step-num{display:inline-block;background:#FE2C55;color:#fff;width:26px;height:26px;border-radius:50%;text-align:center;line-height:26px;font-size:14px;font-weight:bold;margin-right:8px;vertical-align:middle}
+.step-title{font-size:16px;font-weight:600;vertical-align:middle}
+.tip{background:#FFF4E5;border-left:4px solid #FF9500;padding:12px 14px;border-radius:8px;margin:14px 0;font-size:14px}
+.tip b{color:#FF9500}
+.ok{background:#E8F8EE;border-left:4px solid #07C160;padding:12px 14px;border-radius:8px;margin:14px 0;font-size:14px}
+.ok b{color:#07C160}
+code{background:#1a1a2e;color:#25F4EE;padding:2px 8px;border-radius:5px;font-size:13px;font-family:monospace;word-break:break-all}
+.btn-demo{display:inline-block;background:#FE2C55;color:#fff;padding:10px 24px;border-radius:8px;font-size:14px;font-weight:600;margin:10px 0}
+hr{border:none;border-top:1px dashed #ddd;margin:30px 0}
+.nav-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.nav-tabs span{padding:6px 14px;background:#fff;border:1.5px solid #ebedf0;border-radius:16px;font-size:13px;color:#666}
+.nav-tabs .a{background:#FE2C55;color:#fff;border-color:#FE2C55}
+ul{padding-left:22px;margin:10px 0}
+li{margin-bottom:6px;font-size:14px}
+.foot{text-align:center;color:#999;font-size:12px;margin-top:40px;padding:20px}
+</style>
+</head>
+<body>
+
+<h1>小白工作台 · 安装教程</h1>
+<p class="sub">5 分钟把你的工作台装到手机桌面</p>
+
+<div class="tip">
+<b>整体思路：</b>把代码文件传到 GitHub → 用 GitHub Pages 生成一个网址 → 手机浏览器打开网址 → 添加到桌面。全程免费。
+</div>
+
+<h2>第一阶段：注册 GitHub 并上传代码</h2>
+
+<div class="step">
+<span class="step-num">1</span><span class="step-title">注册 GitHub 账号</span>
+<p style="margin-top:10px;font-size:14px">
+打开 <a href="https://github.com" target="_blank">github.com</a>，点右上角 <b>Sign up</b>，用邮箱注册一个账号（已有账号跳过）。<br>
+注意：用户名会出现在你的网址里，建议短一点，比如 <code>xiaobai</code>。
+</p>
+</div>
+
+<div class="step">
+<span class="step-num">2</span><span class="step-title">新建仓库</span>
+<p style="margin-top:10px;font-size:14px">
+登录后点右上角 <b>＋</b> → <b>New repository</b>（新建仓库）。
+</p>
+<ul>
+<li><b>Repository name</b> 填：<code>xiaobai</code>（小写英文）</li>
+<li><b>Public</b> 一定要选（公开，否则不能开 Pages）</li>
+<li>勾选 <b>Add a README file</b></li>
+<li>其他不动，点底部绿色 <b>Create repository</b> 按钮</li>
+</ul>
+</div>
+
+<div class="step">
+<span class="step-num">3</span><span class="step-title">上传代码文件</span>
+<p style="margin-top:10px;font-size:14px">
+进入刚建好的仓库，点 <b>Add file</b> → <b>Upload files</b>。
+</p>
+<p style="font-size:14px;margin-top:8px">
+把你下载的 <code>xiaobai-workbench.zip</code> **先在电脑上解压**，然后把里面的这些文件拖进网页：<br>
+<code>index.html</code> · <code>app.js</code> · <code>manifest.json</code> · <code>sw.js</code> · <code>icon.png</code> · <code>icon-192.png</code>
+</p>
+<div class="tip">
+<b>重要：</b>文件要放在仓库<b>根目录</b>，不要套在 <code>xiaobai-workbench</code> 文件夹里！直接把这几个文件拖进去就行。
+</div>
+<p style="font-size:14px;margin-top:8px">
+上传完，拉到底部点绿色 <b>Commit changes</b> 按钮保存。
+</p>
+</div>
+
+<h2>第二阶段：开启网页访问</h2>
+
+<div class="step">
+<span class="step-num">4</span><span class="step-title">打开 Pages 设置</span>
+<p style="margin-top:10px;font-size:14px">
+在仓库页面点顶部 <b>Settings</b>（设置）→ 左侧菜单找到 <b>Pages</b>。
+</p>
+</div>
+
+<div class="step">
+<span class="step-num">5</span><span class="step-title">开启 Pages</span>
+<p style="margin-top:10px;font-size:14px">
+在 <b>Build and deployment</b> 区域：
+</p>
+<ul>
+<li><b>Source</b> 选：<code>Deploy from a branch</code></li>
+<li><b>Branch</b> 选：<code>main</code>，右边选 <code>/ (root)</code></li>
+<li>点 <b>Save</b></li>
+</ul>
+<div class="ok">
+等 1～2 分钟，刷新页面，顶部会出现一行绿字：<br>
+<b>Your site is live at https://你的用户名.github.io/xiaobai/</b><br>
+<span style="font-size:13px">这个网址就是你的 APP 地址，记下来！</span>
+</div>
+</div>
+
+<hr>
+
+<h2>第三阶段：安装到手机桌面</h2>
+
+<div class="nav-tabs">
+<span class="a">安卓手机</span>
+<span>苹果 iPhone</span>
+</div>
+
+<h3>📱 安卓（Chrome 浏览器）</h3>
+
+<div class="step">
+<span class="step-num">1</span><span class="step-title">用 Chrome 打开网址</span>
+<p style="margin-top:10px;font-size:14px">
+在手机 Chrome 浏览器地址栏输入你的网址：<br>
+<code>https://你的用户名.github.io/xiaobai/</code>
+</p>
+</div>
+
+<div class="step">
+<span class="step-num">2</span><span class="step-title">点菜单</span>
+<p style="margin-top:10px;font-size:14px">
+点 Chrome 右上角 <b>⋮</b>（三个点）。
+</p>
+</div>
+
+<div class="step">
+<span class="step-num">3</span><span class="step-title">添加到主屏幕</span>
+<p style="margin-top:10px;font-size:14px">
+菜单里找 <b>"添加到主屏幕"</b> 或 <b>"安装应用"</b>，点它 → 弹窗点 <b>添加</b>。
+</p>
+<div class="ok">
+桌面出现「小白工作台」红色图标，点开就是全屏 APP！🎉
+</div>
+</div>
+
+<h3>🍎 苹果 iPhone（Safari 浏览器）</h3>
+
+<div class="step">
+<span class="step-num">1</span><span class="step-title">用 Safari 打开网址</span>
+<p style="margin-top:10px;font-size:14px">
+<b>必须用 Safari</b>（自带浏览器），Chrome 不行。地址栏输入：<br>
+<code>https://你的用户名.github.io/xiaobai/</code>
+</p>
+</div>
+
+<div class="step">
+<span class="step-num">2</span><span class="step-title">点分享按钮</span>
+<p style="margin-top:10px;font-size:14px">
+点底部工具栏中间的 <b>分享按钮</b>（一个方框 + 向上箭头 ↑）。
+</p>
+</div>
+
+<div class="step">
+<span class="step-num">3</span><span class="step-title">添加到主屏幕</span>
+<p style="margin-top:10px;font-size:14px">
+下拉菜单找 <b>"添加到主屏幕"</b> → 点右上角 <b>添加</b>。
+</p>
+<div class="ok">
+桌面出现「小白工作台」图标，点开全屏无浏览器栏，跟原生 APP 一样！🎉
+</div>
+</div>
+
+<hr>
+
+<h2>常见问题</h2>
+
+<h3>Q1：打开网址是白屏 / 404？</h3>
+<ul>
+<li>等 2 分钟再刷新（Pages 部署有延迟）</li>
+<li>检查文件是不是在仓库<b>根目录</b>，不是在子文件夹里</li>
+<li>检查文件名是 <code>index.html</code>（小写）</li>
+</ul>
+
+<h3>Q2：安卓找不到"安装应用"？</h3>
+<p style="font-size:14px">用 Chrome 浏览器，菜单里找"添加到主屏幕"即可，效果一样。</p>
+
+<h3>Q3：数据会丢吗？</h3>
+<p style="font-size:14px">数据存在手机浏览器本地，只要不卸载浏览器、不清"所有数据"，就不会丢。建议重要内容截图备份。</p>
+
+<h3>Q4：以后想改内容怎么办？</h3>
+<p style="font-size:14px">改 GitHub 仓库里的文件，保存后 1 分钟自动生效，手机刷新即可。</p>
+
+<h3>Q5：能离线用吗？</h3>
+<p style="font-size:14px">能！第一次打开后，代码会缓存到手机，断网也能用。</p>
+
+<div class="foot">
+小白工作台 · 安装教程<br>
+搞不定可以截图问我 👌
+</div>
+
+</body>
+</html>
